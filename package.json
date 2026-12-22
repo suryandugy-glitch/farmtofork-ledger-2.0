@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node api/index.js",
     "test": "node --test",
-    "build": "npm run sync:assets && node -e \"console.log('FarmToFork Ledger 2.0 assets ready')\"",
+    "build": "node scripts/verify-assets.mjs",
     "sync:assets": "node scripts/sync-original-assets.mjs"
   },
   "dependencies": {

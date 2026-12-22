@@ -1,8 +1,8 @@
 {
   "sourceRepository": "https://github.com/suryandugy-glitch/farmtofork-ledger",
   "sourceTreeSha": "4d2b8738e9c886692d72f1cee870fc41f8a13498",
-  "migratedAt": "2026-12-22T09:36:58.928Z",
-  "count": 50,
+  "migratedAt": "2026-12-22T09:37:42.404Z",
+  "count": 49,
   "files": [
     {
       "source": "FarmToForkLedger-Vercel/public/assets/apple.jpg",
@@ -297,11 +297,6 @@
       "destination": "public/qr-archive/legacy-tomato_qr.png",
       "bytes": 1580,
       "gitBlobSha": "8e3d9342df45abcd0ec50177573c47ef61c9e97b"
-    },
-    {
-      "source": "replacement-image (original 1.0 orange.jpg missing)",
-      "destination": "public/assets/orange.jpg",
-      "bytes": 206043
     }
   ]
-}\n
+}

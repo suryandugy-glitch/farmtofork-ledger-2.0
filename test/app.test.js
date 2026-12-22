@@ -1,6 +1,10 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../api/index');
+const fs = require('node:fs');
+const path = require('node:path');
+const assetManifest = require('../public/migrated-assets-manifest.json');
+const sampleProducts = require('../api/data/sampleProducts');
 
 let server;
 let base;
@@ -13,6 +17,17 @@ before(async () => {
 
 after(async () => {
   if (server) await new Promise((resolve, reject) => server.close(err => err ? reject(err) : resolve()));
+});
+
+test('every migrated media manifest entry exists and all demo product images are local', () => {
+  assert.equal(assetManifest.files.length, assetManifest.count);
+  for (const entry of assetManifest.files) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', entry.destination)), entry.destination + ' should exist');
+  }
+  for (const product of sampleProducts) {
+    assert.ok(product.productImage.startsWith('/assets/'), product.name + ' should use a local image path');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', product.productImage.slice(1))), product.name + ' image should exist');
+  }
 });
 
 test('migrated original product photos and QR assets are served locally', async () => {

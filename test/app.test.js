@@ -15,6 +15,23 @@ after(async () => {
   if (server) await new Promise((resolve, reject) => server.close(err => err ? reject(err) : resolve()));
 });
 
+test('migrated original product photos and QR assets are served locally', async () => {
+  for (const asset of [
+    '/assets/apple.jpg',
+    '/assets/orange.jpg',
+    '/assets/farm-to-fork-logo.jpeg',
+    '/assets/qr-codes/apple_qr.png',
+    '/assets/qr-codes/orange_qr.png',
+    '/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23.jpeg',
+    '/qr-archive/apple_qr.png',
+    '/legacy-assets/farm-to-fork-logo.jpeg'
+  ]) {
+    const response = await fetch(base + asset);
+    assert.equal(response.status, 200, asset + ' should exist');
+    assert.match(response.headers.get('content-type'), /^image\//, asset + ' should be served as an image');
+  }
+});
+
 test('health endpoint responds', async () => {
   const response = await fetch(base + '/api/health');
   assert.equal(response.status, 200);

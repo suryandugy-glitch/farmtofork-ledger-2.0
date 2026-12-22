@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node api/index.js",
     "test": "node --test",
-    "build": "node -e \"console.log('Prebuilt React production assets are ready')\""
+    "build": "npm run sync:assets && node -e \"console.log('FarmToFork Ledger 2.0 assets ready')\"",
+    "sync:assets": "node scripts/sync-original-assets.mjs"
   },
   "dependencies": {
     "cors": "^2.8.6",

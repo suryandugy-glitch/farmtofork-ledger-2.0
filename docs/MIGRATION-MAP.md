@@ -30,7 +30,7 @@ https://github.com/suryandugy-glitch/farmtofork-ledger
 - The nine `PRODUCTS DEMO` photographs are copied to `public/demo-gallery/`.
 - The top-level `QR` folder and additional root-level QR PNGs are preserved in `public/qr-archive/`.
 - The earlier deployment's media is preserved in `public/legacy-assets/`.
-- `public/migrated-assets-manifest.json` records source path, destination, size and source Git blob SHA.
+- `public/migrated-assets-manifest.json` records source path, destination, size and SHA-1 file hash.
 - `scripts/sync-original-assets.mjs` and `.github/workflows/sync-original-assets.yml` make the binary media migration repeatable.
 - The original tracked media did not include `orange.jpg`; 2.0 includes a replacement orange photo so the ninth sample product does not have a broken image.
 
@@ -47,5 +47,5 @@ The earlier `FarmToForkLedger-Vercel/` package is preserved under `archive/early
 
 - The two original ZIP deployment bundles are preserved under `archive/legacy-packages/` for reference; they are not used by the active 2.0 build.
 - Original generated source maps are preserved under `archive/source-maps/` for debugging; they are not loaded by the production app.
-- `archive/archive-manifest.json` records the original ZIP and source-map paths, byte sizes and source Git blob SHAs.
+- `archive/archive-manifest.json` records the original ZIP and source-map paths, byte sizes and SHA-1 file hashs.
 - The original app's mutable product data is in-memory demo state. A Git migration can preserve bundled demo records, but it cannot recover runtime-created records that were never committed to the original repository.

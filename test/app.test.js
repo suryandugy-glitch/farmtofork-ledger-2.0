@@ -185,3 +185,25 @@ test('QR lookup returns a known sample batch', async () => {
   assert.equal(response.status, 200);
   assert.equal((await response.json()).name, 'Organic Fuji Apples');
 });
+
+test('returned records can be corrected and resubmitted', async () => {
+  const send = (url, role, body, method = 'POST') => fetch(base + url, {
+    method, headers: { 'content-type': 'application/json', 'x-user-role': role },
+    body: JSON.stringify(body)
+  });
+  const data = { name: 'Correction Tomato', category: 'plant', farm: 'Demo Farm',
+    location: 'Nadia', farmerPrice: 10, retailPrice: 30, aggregatorMargin: 5, retailerMargin: 15 };
+  const created = await send('/api/products', 'farmer', data);
+  const { qrCode } = await created.json();
+  const url = '/api/products/' + qrCode;
+  assert.equal((await send(url + '/submit-usda', 'farmer', {})).status, 200);
+  assert.equal((await send(url + '/usda-review', 'usda', { approved: false })).status, 200);
+  const edit = await send(url, 'farmer', { ...data, farmerPrice: 12, aggregatorMargin: 7 }, 'PUT');
+  assert.equal(edit.status, 200);
+  const { product } = await edit.json();
+  assert.equal(product.status, 'draft');
+  assert.equal(product.aggregatorMargin, 7);
+  assert.equal((await send(url + '/submit-usda', 'farmer', {})).status, 200);
+  assert.equal((await send(url + '/usda-review', 'usda', { approved: 'false' })).status, 400);
+  assert.equal((await send(url + '/usda-review', 'usda', { approved: true })).status, 200);
+});

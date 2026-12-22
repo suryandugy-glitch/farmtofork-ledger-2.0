@@ -95,7 +95,7 @@ await writeFile('archive/archive-manifest.json', JSON.stringify({
   sourceTreeSha: tree.sha,
   count: archiveManifest.length,
   files: archiveManifest
-}, null, 2) + '\\n');
+}, null, 2) + '\n');
 console.log(`Archived ${archiveManifest.length} original ZIP packages and source maps.`);
 
 await writeFile('public/migrated-assets-manifest.json', JSON.stringify({

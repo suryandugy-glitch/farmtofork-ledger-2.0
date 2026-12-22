@@ -67,6 +67,37 @@ if (!manifest.some(item => item.destination === orangePath)) {
   manifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: stat.size });
 }
 
+
+const archives = tree.tree.filter(item => item.type === 'blob' && (
+  item.path.endsWith('.zip') ||
+  (item.path.endsWith('.map') && (
+    item.path.startsWith('finalfff-vercel/public/static/') ||
+    item.path.startsWith('FarmToForkLedger-Vercel/public/static/')
+  ))
+));
+const archiveManifest = [];
+for (const item of archives) {
+  const isZip = item.path.endsWith('.zip');
+  const target = isZip
+    ? path.join('archive/legacy-packages', item.path.split('/').pop())
+    : path.join('archive/source-maps', item.path);
+  const url = `https://raw.githubusercontent.com/${owner}/${sourceRepo}/${branch}/${item.path.split('/').map(encodeURIComponent).join('/')}`;
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(`Archive download failed (${response.status}): ${item.path}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, bytes);
+  archiveManifest.push({ source: item.path, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: item.sha });
+}
+await mkdir('archive', { recursive: true });
+await writeFile('archive/archive-manifest.json', JSON.stringify({
+  sourceRepository: `https://github.com/${owner}/${sourceRepo}`,
+  sourceTreeSha: tree.sha,
+  count: archiveManifest.length,
+  files: archiveManifest
+}, null, 2) + '\\n');
+console.log(`Archived ${archiveManifest.length} original ZIP packages and source maps.`);
+
 await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
   sourceRepository: `https://github.com/${owner}/${sourceRepo}`,
   sourceTreeSha: tree.sha,

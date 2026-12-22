@@ -1,302 +1,302 @@
 {
   "sourceRepository": "https://github.com/suryandugy-glitch/farmtofork-ledger",
   "sourceTreeSha": "4d2b8738e9c886692d72f1cee870fc41f8a13498",
-  "migratedAt": "2026-12-22T09:43:21.752Z",
+  "migratedAt": "2026-12-22T09:44:39.887Z",
   "count": 50,
   "files": [
     {
       "source": "FarmToForkLedger-Vercel/public/assets/apple.jpg",
       "destination": "public/legacy-assets/apple.jpg",
       "bytes": 399857,
-      "gitBlobSha": "6d6ad42a2c8e960d2c5c8f58c81453c7430ccf1d"
+      "sha1": "8712705e93de28262c0dff174b5aca0596e02d10"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/assets/eggs.jpg",
       "destination": "public/legacy-assets/eggs.jpg",
       "bytes": 464782,
-      "gitBlobSha": "4b05f1c5e70a3ca0f359bd023e9b88b034b1baca"
+      "sha1": "e848b8ce4386d1ec9869a15ef45ab942640fcc95"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/assets/farm-to-fork-logo.jpeg",
       "destination": "public/legacy-assets/farm-to-fork-logo.jpeg",
       "bytes": 94200,
-      "gitBlobSha": "4caf759449053bdd0e9a1a90f7d28f2de1407d71"
+      "sha1": "b1ab0c161391f33afe59b7c009bc7b0fefa3b989"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/assets/tomato.jpg",
       "destination": "public/legacy-assets/tomato.jpg",
       "bytes": 580996,
-      "gitBlobSha": "13aacd83aaa6bd352aa00c05b52e7f5fb5512f4c"
+      "sha1": "3e9406dae30513268a9f3089f8eca8ca21e7b21c"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (1).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-1-.jpeg",
       "bytes": 284784,
-      "gitBlobSha": "bdb9cd4f1a0e015d1e07196747d9446cf43d979c"
+      "sha1": "51a3f5194e680b9b0262ad778089c2d8ed771d08"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (2).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-2-.jpeg",
       "bytes": 307842,
-      "gitBlobSha": "3d2df76e74baa69f239159507062b10f94b5786a"
+      "sha1": "19e78982b51a80ac42521bb73191854bf9bca0e1"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (3).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-3-.jpeg",
       "bytes": 231726,
-      "gitBlobSha": "4af2b8e5b3c0cb76f2f86224e99bf40b692d1314"
+      "sha1": "54d22671135c398b45de7823ba6483c2ad6e824b"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (4).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-4-.jpeg",
       "bytes": 210881,
-      "gitBlobSha": "285a6d2f1ffd87a2a3d77d71a9aa1e31c8e69823"
+      "sha1": "829afd166246818d1ef262b2b2e99f6436dedf9d"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (5).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-5-.jpeg",
       "bytes": 309875,
-      "gitBlobSha": "8af34b96379081bdf77ad0669e469e2628f9f2b9"
+      "sha1": "68558ddccba2f74de680bbeec933d7aa9a82f455"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (6).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-6-.jpeg",
       "bytes": 175373,
-      "gitBlobSha": "51dd5b229ef32bc26ef5fdeb1f43584facaed04c"
+      "sha1": "2bcfb68bbc30a2189422cba51a0c16aa025cd544"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (7).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-7-.jpeg",
       "bytes": 102724,
-      "gitBlobSha": "421dd8cebb872994a7e0c0b0e60fdc11c8e1f766"
+      "sha1": "ef10f2b95bc191df8b0aa0178fb8757c9ae2e70f"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (8).jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23-8-.jpeg",
       "bytes": 78733,
-      "gitBlobSha": "d1737a053d30812fd2b24af4bfcfe3c07a365815"
+      "sha1": "79bc790076558eb55283848603337754ebdba0eb"
     },
     {
       "source": "PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23.jpeg",
       "destination": "public/demo-gallery/WhatsApp-Image-2026-09-20-at-15.33.23.jpeg",
       "bytes": 365816,
-      "gitBlobSha": "c64da2c888cbd46ab2d39fdf1528f884da50350f"
+      "sha1": "2c9c1721c9bd62f4a6f21eca317121a3067dd058"
     },
     {
       "source": "QR/apple_qr.png",
       "destination": "public/qr-archive/apple_qr.png",
       "bytes": 1597,
-      "gitBlobSha": "f5914f8da5623562d89fb8127d6e4dc708b88f9e"
+      "sha1": "45b3ecd0b51175a4321465bd7a9508d41e6436b8"
     },
     {
       "source": "QR/cheese_qr.png",
       "destination": "public/qr-archive/cheese_qr.png",
       "bytes": 1571,
-      "gitBlobSha": "1c6c20b38e7f12e456e8fc6c395b1e4654e74a7d"
+      "sha1": "90d35f5f4e24202bb5b312be5b14a4a9a67af4ca"
     },
     {
       "source": "QR/eggs_qr.png",
       "destination": "public/qr-archive/eggs_qr.png",
       "bytes": 1585,
-      "gitBlobSha": "7c9a6d7569703e44aad0f3e0ede865e827339345"
+      "sha1": "fe82a86f99ad4ed6c342e01b9c3d4f02891bd2e3"
     },
     {
       "source": "QR/honey_qr.png",
       "destination": "public/qr-archive/honey_qr.png",
       "bytes": 1572,
-      "gitBlobSha": "6228bd872a9cdc485050d930024bdd7707e89468"
+      "sha1": "2f1e8a4ff8cae468a5b057bd02d18ee5514046ff"
     },
     {
       "source": "QR/mango_qr.png",
       "destination": "public/qr-archive/mango_qr.png",
       "bytes": 1596,
-      "gitBlobSha": "3f65e9b281fb2b02f96f49dee0e1b296cd3de4ed"
+      "sha1": "dc8323378c61a57bb9a7719d62e0a993f1bdb6cd"
     },
     {
       "source": "QR/milk_qr.png",
       "destination": "public/qr-archive/milk_qr.png",
       "bytes": 1565,
-      "gitBlobSha": "084e768b97d03f252d41d2ba684d1de119e3202f"
+      "sha1": "98e531119d5184f08f78d3d01d61dd42fc6a8e3c"
     },
     {
       "source": "QR/orange_qr.png",
       "destination": "public/qr-archive/orange_qr.png",
       "bytes": 1590,
-      "gitBlobSha": "cccc9b75ebb2ae791ad0f9f7d53954b3dd95386a"
+      "sha1": "f283de2caa256278c04dee5a1b3850322781ee8c"
     },
     {
       "source": "QR/strawberry_qr.png",
       "destination": "public/qr-archive/strawberry_qr.png",
       "bytes": 1552,
-      "gitBlobSha": "5f897e5b3bd63dbacb74961b5939a677c357076d"
+      "sha1": "fd6349a95f8dde59ee17ef6c33ccf8592318a1c1"
     },
     {
       "source": "QR/tomato_qr.png",
       "destination": "public/qr-archive/tomato_qr.png",
       "bytes": 1580,
-      "gitBlobSha": "4657d2769056d69378af70f909ba98a12bb1319f"
+      "sha1": "c91d2144d44ecfff51f244ab65c5d5bfe8b61561"
     },
     {
       "source": "finalfff-vercel/public/apple_qr.png",
       "destination": "public/qr-archive/legacy-apple_qr.png",
       "bytes": 1597,
-      "gitBlobSha": "f5914f8da5623562d89fb8127d6e4dc708b88f9e"
+      "sha1": "45b3ecd0b51175a4321465bd7a9508d41e6436b8"
     },
     {
       "source": "finalfff-vercel/public/assets/apple.jpg",
       "destination": "public/assets/apple.jpg",
       "bytes": 399857,
-      "gitBlobSha": "6d6ad42a2c8e960d2c5c8f58c81453c7430ccf1d"
+      "sha1": "8712705e93de28262c0dff174b5aca0596e02d10"
     },
     {
       "source": "finalfff-vercel/public/assets/cheese.jpg",
       "destination": "public/assets/cheese.jpg",
       "bytes": 825165,
-      "gitBlobSha": "282dfcc0bec847cbb6c2cb0e94a2d37632d6b9fb"
+      "sha1": "6a334c6a46e45a627ee6ab254ac458a922e152be"
     },
     {
       "source": "finalfff-vercel/public/assets/eggs.jpg",
       "destination": "public/assets/eggs.jpg",
       "bytes": 464782,
-      "gitBlobSha": "4b05f1c5e70a3ca0f359bd023e9b88b034b1baca"
+      "sha1": "e848b8ce4386d1ec9869a15ef45ab942640fcc95"
     },
     {
       "source": "finalfff-vercel/public/assets/farm-to-fork-logo.jpeg",
       "destination": "public/assets/farm-to-fork-logo.jpeg",
       "bytes": 94200,
-      "gitBlobSha": "4caf759449053bdd0e9a1a90f7d28f2de1407d71"
+      "sha1": "b1ab0c161391f33afe59b7c009bc7b0fefa3b989"
     },
     {
       "source": "finalfff-vercel/public/assets/honey.jpg",
       "destination": "public/assets/honey.jpg",
       "bytes": 751844,
-      "gitBlobSha": "ab13e73bff768878019d8c680f184459f9b37ad6"
+      "sha1": "637b76c72ed20e0c5f69ba0e517ae4da74936243"
     },
     {
       "source": "finalfff-vercel/public/assets/mango.jpg",
       "destination": "public/assets/mango.jpg",
       "bytes": 875482,
-      "gitBlobSha": "defa478db6c03d0b157220c437b149e20de0722a"
+      "sha1": "2422978b7934ea89beafa1dbd10ac739223eb0f6"
     },
     {
       "source": "finalfff-vercel/public/assets/milk.jpg",
       "destination": "public/assets/milk.jpg",
       "bytes": 714215,
-      "gitBlobSha": "212a31c872d407179df143fe7726718e85f0e592"
+      "sha1": "55b1e22db569e7d1a03dcad67146561e44a10dec"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/apple_qr.png",
       "destination": "public/assets/qr-codes/apple_qr.png",
       "bytes": 1597,
-      "gitBlobSha": "f5914f8da5623562d89fb8127d6e4dc708b88f9e"
+      "sha1": "45b3ecd0b51175a4321465bd7a9508d41e6436b8"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/cheese_qr.png",
       "destination": "public/assets/qr-codes/cheese_qr.png",
       "bytes": 1571,
-      "gitBlobSha": "1c6c20b38e7f12e456e8fc6c395b1e4654e74a7d"
+      "sha1": "90d35f5f4e24202bb5b312be5b14a4a9a67af4ca"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/eggs_qr.png",
       "destination": "public/assets/qr-codes/eggs_qr.png",
       "bytes": 1585,
-      "gitBlobSha": "7c9a6d7569703e44aad0f3e0ede865e827339345"
+      "sha1": "fe82a86f99ad4ed6c342e01b9c3d4f02891bd2e3"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/honey_qr.png",
       "destination": "public/assets/qr-codes/honey_qr.png",
       "bytes": 1572,
-      "gitBlobSha": "6228bd872a9cdc485050d930024bdd7707e89468"
+      "sha1": "2f1e8a4ff8cae468a5b057bd02d18ee5514046ff"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/mango_qr.png",
       "destination": "public/assets/qr-codes/mango_qr.png",
       "bytes": 1596,
-      "gitBlobSha": "3f65e9b281fb2b02f96f49dee0e1b296cd3de4ed"
+      "sha1": "dc8323378c61a57bb9a7719d62e0a993f1bdb6cd"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/milk_qr.png",
       "destination": "public/assets/qr-codes/milk_qr.png",
       "bytes": 1565,
-      "gitBlobSha": "084e768b97d03f252d41d2ba684d1de119e3202f"
+      "sha1": "98e531119d5184f08f78d3d01d61dd42fc6a8e3c"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/orange_qr.png",
       "destination": "public/assets/qr-codes/orange_qr.png",
       "bytes": 1590,
-      "gitBlobSha": "cccc9b75ebb2ae791ad0f9f7d53954b3dd95386a"
+      "sha1": "f283de2caa256278c04dee5a1b3850322781ee8c"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/strawberry_qr.png",
       "destination": "public/assets/qr-codes/strawberry_qr.png",
       "bytes": 1552,
-      "gitBlobSha": "5f897e5b3bd63dbacb74961b5939a677c357076d"
+      "sha1": "fd6349a95f8dde59ee17ef6c33ccf8592318a1c1"
     },
     {
       "source": "finalfff-vercel/public/assets/qr-codes/tomato_qr.png",
       "destination": "public/assets/qr-codes/tomato_qr.png",
       "bytes": 1580,
-      "gitBlobSha": "4657d2769056d69378af70f909ba98a12bb1319f"
+      "sha1": "c91d2144d44ecfff51f244ab65c5d5bfe8b61561"
     },
     {
       "source": "finalfff-vercel/public/assets/strawberry.jpg",
       "destination": "public/assets/strawberry.jpg",
       "bytes": 881543,
-      "gitBlobSha": "ec17cf485f32550dc316c28829457c460ebbb6b7"
+      "sha1": "8bbfacdaaa5cfe6debeae62286cec60b069a4ef7"
     },
     {
       "source": "finalfff-vercel/public/assets/tomato.jpg",
       "destination": "public/assets/tomato.jpg",
       "bytes": 580996,
-      "gitBlobSha": "13aacd83aaa6bd352aa00c05b52e7f5fb5512f4c"
+      "sha1": "3e9406dae30513268a9f3089f8eca8ca21e7b21c"
     },
     {
       "source": "finalfff-vercel/public/cheese_qr.png",
       "destination": "public/qr-archive/legacy-cheese_qr.png",
       "bytes": 1571,
-      "gitBlobSha": "1c6c20b38e7f12e456e8fc6c395b1e4654e74a7d"
+      "sha1": "90d35f5f4e24202bb5b312be5b14a4a9a67af4ca"
     },
     {
       "source": "finalfff-vercel/public/eggs_qr.png",
       "destination": "public/qr-archive/legacy-eggs_qr.png",
       "bytes": 1585,
-      "gitBlobSha": "7c9a6d7569703e44aad0f3e0ede865e827339345"
+      "sha1": "fe82a86f99ad4ed6c342e01b9c3d4f02891bd2e3"
     },
     {
       "source": "finalfff-vercel/public/honey_qr.png",
       "destination": "public/qr-archive/legacy-honey_qr.png",
       "bytes": 1572,
-      "gitBlobSha": "6228bd872a9cdc485050d930024bdd7707e89468"
+      "sha1": "2f1e8a4ff8cae468a5b057bd02d18ee5514046ff"
     },
     {
       "source": "finalfff-vercel/public/mango_qr.png",
       "destination": "public/qr-archive/legacy-mango_qr.png",
       "bytes": 1596,
-      "gitBlobSha": "3f65e9b281fb2b02f96f49dee0e1b296cd3de4ed"
+      "sha1": "dc8323378c61a57bb9a7719d62e0a993f1bdb6cd"
     },
     {
       "source": "finalfff-vercel/public/milk_qr.png",
       "destination": "public/qr-archive/legacy-milk_qr.png",
       "bytes": 1565,
-      "gitBlobSha": "084e768b97d03f252d41d2ba684d1de119e3202f"
+      "sha1": "98e531119d5184f08f78d3d01d61dd42fc6a8e3c"
     },
     {
       "source": "finalfff-vercel/public/orange_qr.png",
       "destination": "public/qr-archive/legacy-orange_qr.png",
       "bytes": 1590,
-      "gitBlobSha": "cccc9b75ebb2ae791ad0f9f7d53954b3dd95386a"
+      "sha1": "f283de2caa256278c04dee5a1b3850322781ee8c"
     },
     {
       "source": "finalfff-vercel/public/strawberry_qr.png",
       "destination": "public/qr-archive/legacy-strawberry_qr.png",
       "bytes": 1552,
-      "gitBlobSha": "5f897e5b3bd63dbacb74961b5939a677c357076d"
+      "sha1": "fd6349a95f8dde59ee17ef6c33ccf8592318a1c1"
     },
     {
       "source": "finalfff-vercel/public/tomato_qr.png",
       "destination": "public/qr-archive/legacy-tomato_qr.png",
       "bytes": 1580,
-      "gitBlobSha": "4657d2769056d69378af70f909ba98a12bb1319f"
+      "sha1": "c91d2144d44ecfff51f244ab65c5d5bfe8b61561"
     },
     {
       "source": "replacement-image (original 1.0 orange.jpg missing)",
@@ -304,4 +304,4 @@
       "bytes": 206043
     }
   ]
-}\n
+}

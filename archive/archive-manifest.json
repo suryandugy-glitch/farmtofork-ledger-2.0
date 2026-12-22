@@ -7,49 +7,49 @@
       "source": "FarmToForkLedger-Vercel.zip",
       "destination": "archive/legacy-packages/FarmToForkLedger-Vercel.zip",
       "bytes": 1835232,
-      "gitBlobSha": "cd02b1fbe8893a62872f41b9f09087d09180c8c6"
+      "sha1": "62857ccbcba7d812aa2c9d9a047f49b582a5a3da"
     },
     {
       "source": "finalfff.zip",
       "destination": "archive/legacy-packages/finalfff.zip",
       "bytes": 15397408,
-      "gitBlobSha": "492b227861fef84e3e76d31cdcd170c52ba42940"
+      "sha1": "3637bb89edc6ceef59a8e48c88fdcab0ae2b6b77"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/static/css/main.ce15cfb7.css.map",
       "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/css/main.ce15cfb7.css.map",
       "bytes": 35433,
-      "gitBlobSha": "1867f54303dbf4e4d80b905b945070c2632a9ab5"
+      "sha1": "4d4c1a89e111e169550c1bb4e42eb6f21c5cff30"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/static/js/361.5ed3b149.chunk.js.map",
       "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/js/361.5ed3b149.chunk.js.map",
       "bytes": 400571,
-      "gitBlobSha": "34903eafe2a62f2677fff04d850ea5362123265d"
+      "sha1": "a5ef592d56dac90e104ab9869e23d41cf202dbd3"
     },
     {
       "source": "FarmToForkLedger-Vercel/public/static/js/main.94015799.js.map",
       "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/js/main.94015799.js.map",
       "bytes": 455005,
-      "gitBlobSha": "3c28874608d709e8af10f35ef9d9a4206363e869"
+      "sha1": "a26879069717378468b2a28342fed57e4a645e6b"
     },
     {
       "source": "finalfff-vercel/public/static/css/main.47431c32.css.map",
       "destination": "archive/source-maps/finalfff-vercel/public/static/css/main.47431c32.css.map",
       "bytes": 154683,
-      "gitBlobSha": "f5e353a32490322b3c499f4fbaa10d10f078b335"
+      "sha1": "96c93892b0052e1d5144047b948dbaf4de4d6bce"
     },
     {
       "source": "finalfff-vercel/public/static/js/361.5ed3b149.chunk.js.map",
       "destination": "archive/source-maps/finalfff-vercel/public/static/js/361.5ed3b149.chunk.js.map",
       "bytes": 400571,
-      "gitBlobSha": "2142969adb7cb7c1187c05780990522ada6bf37f"
+      "sha1": "5e30ad67b8e311fc67bbcbd21a19d4fa670c3586"
     },
     {
       "source": "finalfff-vercel/public/static/js/main.1169659d.js.map",
       "destination": "archive/source-maps/finalfff-vercel/public/static/js/main.1169659d.js.map",
       "bytes": 619188,
-      "gitBlobSha": "8ee21c9be4cefd705e98cc4484572b2e727e7f75"
+      "sha1": "7826e504431be48db9e550c4714c7e6268f6fbde"
     }
   ]
-}\n
+}

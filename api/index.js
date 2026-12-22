@@ -77,7 +77,7 @@ if (require.main === module) aiWorker.start(10000);
 // ── Health check endpoint ──
 const handleHealth = (req, res) => {
   res.json({
-    message: 'FarmToFork Ledger API is running smoothly on Vercel!',
+    message: 'FarmToFork Ledger 2.0 API is running.',
     status: 'OK',
     timestamp: new Date().toISOString(),
   });

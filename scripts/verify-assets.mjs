@@ -10,6 +10,10 @@ if (!Array.isArray(manifest.files) || manifest.files.length !== manifest.count) 
 for (const item of manifest.files) {
   await access(path.join(root, item.destination));
 }
+const archiveManifest = JSON.parse(await readFile(path.join(root, 'archive/archive-manifest.json'), 'utf8'));
+for (const item of archiveManifest.files) {
+  await access(path.join(root, item.destination));
+}
 const require = createRequire(import.meta.url);
 const products = require('../api/data/sampleProducts.js');
 for (const product of products) {
@@ -27,4 +31,4 @@ for (const required of [
 ]) {
   await access(path.join(root, required));
 }
-console.log(`Verified ${manifest.count} migrated assets, ${products.length} demo product images and the production React bundle.`);
+console.log(`Verified ${manifest.count} migrated media assets, ${archiveManifest.count} archived package/source-map files, ${products.length} demo product images and the production React bundle.`);

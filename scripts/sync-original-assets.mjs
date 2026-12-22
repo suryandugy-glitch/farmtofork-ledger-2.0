@@ -72,8 +72,8 @@ const archiveSources = [
   'finalfff-vercel/public/static/js/main.1169659d.js.map'
 ];
 
-function gitBlobSha(bytes) {
-  return createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\\0`), bytes])).digest('hex');
+function sha1(bytes) {
+  return createHash('sha1').update(bytes).digest('hex');
 }
 async function download(sourcePath) {
   const url = `https://raw.githubusercontent.com/${owner}/${sourceRepo}/${branch}/${sourcePath.split('/').map(encodeURIComponent).join('/')}`;
@@ -95,7 +95,7 @@ for (const source of imageSources) {
   const target = imageDestination(source);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes);
-  mediaManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: gitBlobSha(bytes) });
+  mediaManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, sha1: sha1(bytes) });
 }
 
 // The original 1.0 tracked files do not contain orange.jpg; keep its 2.0 fallback.
@@ -126,7 +126,7 @@ for (const source of archiveSources) {
     : path.join('archive/source-maps', source);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes);
-  archiveManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: gitBlobSha(bytes) });
+  archiveManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, sha1: sha1(bytes) });
 }
 await mkdir('archive', { recursive: true });
 await writeFile('archive/archive-manifest.json', JSON.stringify({

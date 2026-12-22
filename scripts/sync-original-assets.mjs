@@ -62,6 +62,10 @@ try {
   await writeFile(orangePath, Buffer.from(await response.arrayBuffer()));
   manifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: (await (await import('node:fs/promises')).stat(orangePath)).size });
 }
+if (!manifest.some(item => item.destination === orangePath)) {
+  const stat = await (await import('node:fs/promises')).stat(orangePath);
+  manifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: stat.size });
+}
 
 await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
   sourceRepository: `https://github.com/${owner}/${sourceRepo}`,

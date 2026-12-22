@@ -69,5 +69,5 @@ await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
   migratedAt: new Date().toISOString(),
   count: manifest.length,
   files: manifest
-}, null, 2) + '\\n');
+}, null, 2) + '\n');
 console.log(`Migrated ${manifest.length} original image assets into FarmToFork Ledger 2.0.`);

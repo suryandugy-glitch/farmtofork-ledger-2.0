@@ -1,108 +1,139 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, access, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const owner = 'suryandugy-glitch';
 const sourceRepo = 'farmtofork-ledger';
 const branch = 'main';
-const treeUrl = `https://api.github.com/repos/${owner}/${sourceRepo}/git/trees/${branch}?recursive=1`;
+const sourceTreeSha = '4d2b8738e9c886692d72f1cee870fc41f8a13498';
 const headers = { 'User-Agent': 'FarmToFork-Ledger-2.0-asset-migration' };
 
-const treeResponse = await fetch(treeUrl, { headers });
-if (!treeResponse.ok) throw new Error(`Could not read original repository tree: ${treeResponse.status}`);
-const tree = await treeResponse.json();
-if (tree.truncated) throw new Error('Original GitHub tree was truncated; refusing an incomplete asset migration.');
+// Explicit source inventory avoids GitHub API rate limits and makes the migration reproducible.
+const imageSources = [
+  'FarmToForkLedger-Vercel/public/assets/apple.jpg',
+  'FarmToForkLedger-Vercel/public/assets/eggs.jpg',
+  'FarmToForkLedger-Vercel/public/assets/farm-to-fork-logo.jpeg',
+  'FarmToForkLedger-Vercel/public/assets/tomato.jpg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (1).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (2).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (3).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (4).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (5).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (6).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (7).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23 (8).jpeg',
+  'PRODUCTS DEMO/WhatsApp Image 2026-09-20 at 15.33.23.jpeg',
+  'QR/apple_qr.png',
+  'QR/cheese_qr.png',
+  'QR/eggs_qr.png',
+  'QR/honey_qr.png',
+  'QR/mango_qr.png',
+  'QR/milk_qr.png',
+  'QR/orange_qr.png',
+  'QR/strawberry_qr.png',
+  'QR/tomato_qr.png',
+  'finalfff-vercel/public/apple_qr.png',
+  'finalfff-vercel/public/assets/apple.jpg',
+  'finalfff-vercel/public/assets/cheese.jpg',
+  'finalfff-vercel/public/assets/eggs.jpg',
+  'finalfff-vercel/public/assets/farm-to-fork-logo.jpeg',
+  'finalfff-vercel/public/assets/honey.jpg',
+  'finalfff-vercel/public/assets/mango.jpg',
+  'finalfff-vercel/public/assets/milk.jpg',
+  'finalfff-vercel/public/assets/qr-codes/apple_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/cheese_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/eggs_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/honey_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/mango_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/milk_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/orange_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/strawberry_qr.png',
+  'finalfff-vercel/public/assets/qr-codes/tomato_qr.png',
+  'finalfff-vercel/public/assets/strawberry.jpg',
+  'finalfff-vercel/public/assets/tomato.jpg',
+  'finalfff-vercel/public/cheese_qr.png',
+  'finalfff-vercel/public/eggs_qr.png',
+  'finalfff-vercel/public/honey_qr.png',
+  'finalfff-vercel/public/mango_qr.png',
+  'finalfff-vercel/public/milk_qr.png',
+  'finalfff-vercel/public/orange_qr.png',
+  'finalfff-vercel/public/strawberry_qr.png',
+  'finalfff-vercel/public/tomato_qr.png'
+];
 
-const isImage = /\.(?:jpe?g|png|webp|gif|svg)$/i;
-const selected = tree.tree.filter(item => item.type === 'blob' && isImage.test(item.path) && (
-  item.path.startsWith('finalfff-vercel/public/assets/') ||
-  item.path.startsWith('PRODUCTS DEMO/') ||
-  item.path.startsWith('QR/') ||
-  item.path.startsWith('FarmToForkLedger-Vercel/public/assets/') ||
-  (item.path.startsWith('finalfff-vercel/public/') && /_qr\.png$/i.test(item.path))
-));
+const archiveSources = [
+  'FarmToForkLedger-Vercel.zip',
+  'finalfff.zip',
+  'FarmToForkLedger-Vercel/public/static/css/main.ce15cfb7.css.map',
+  'FarmToForkLedger-Vercel/public/static/js/361.5ed3b149.chunk.js.map',
+  'FarmToForkLedger-Vercel/public/static/js/main.94015799.js.map',
+  'finalfff-vercel/public/static/css/main.47431c32.css.map',
+  'finalfff-vercel/public/static/js/361.5ed3b149.chunk.js.map',
+  'finalfff-vercel/public/static/js/main.1169659d.js.map'
+];
 
-function destination(sourcePath) {
-  if (sourcePath.startsWith('finalfff-vercel/public/assets/')) {
-    return path.join('public/assets', sourcePath.slice('finalfff-vercel/public/assets/'.length));
-  }
-  if (sourcePath.startsWith('PRODUCTS DEMO/')) {
-    const name = sourcePath.split('/').pop().replace(/[^a-zA-Z0-9._-]+/g, '-');
-    return path.join('public/demo-gallery', name);
-  }
-  if (sourcePath.startsWith('QR/')) {
-    return path.join('public/qr-archive', sourcePath.split('/').pop());
-  }
-  if (sourcePath.startsWith('FarmToForkLedger-Vercel/public/assets/')) {
-    return path.join('public/legacy-assets', sourcePath.slice('FarmToForkLedger-Vercel/public/assets/'.length));
-  }
+function gitBlobSha(bytes) {
+  return createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\\0`), bytes])).digest('hex');
+}
+async function download(sourcePath) {
+  const url = `https://raw.githubusercontent.com/${owner}/${sourceRepo}/${branch}/${sourcePath.split('/').map(encodeURIComponent).join('/')}`;
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(`Download failed (${response.status}): ${sourcePath}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+function imageDestination(sourcePath) {
+  if (sourcePath.startsWith('finalfff-vercel/public/assets/')) return path.join('public/assets', sourcePath.slice('finalfff-vercel/public/assets/'.length));
+  if (sourcePath.startsWith('PRODUCTS DEMO/')) return path.join('public/demo-gallery', sourcePath.split('/').pop().replace(/[^a-zA-Z0-9._-]+/g, '-'));
+  if (sourcePath.startsWith('QR/')) return path.join('public/qr-archive', sourcePath.split('/').pop());
+  if (sourcePath.startsWith('FarmToForkLedger-Vercel/public/assets/')) return path.join('public/legacy-assets', sourcePath.slice('FarmToForkLedger-Vercel/public/assets/'.length));
   return path.join('public/qr-archive', 'legacy-' + sourcePath.split('/').pop());
 }
 
-const manifest = [];
-for (const item of selected) {
-  const target = destination(item.path);
-  const url = `https://raw.githubusercontent.com/${owner}/${sourceRepo}/${branch}/${item.path.split('/').map(encodeURIComponent).join('/')}`;
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`Asset download failed (${response.status}): ${item.path}`);
-  const bytes = Buffer.from(await response.arrayBuffer());
+const mediaManifest = [];
+for (const source of imageSources) {
+  const bytes = await download(source);
+  const target = imageDestination(source);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes);
-  manifest.push({ source: item.path, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: item.sha });
+  mediaManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: gitBlobSha(bytes) });
 }
 
-// The 1.0 data references an orange photo that is not present in its tracked assets.
-// Supply a local, clearly documented fallback rather than shipping a broken image URL.
+// The original 1.0 tracked files do not contain orange.jpg; keep its 2.0 fallback.
 const orangePath = 'public/assets/orange.jpg';
-try {
-  await (await import('node:fs/promises')).access(orangePath);
-} catch {
-  const orangeUrl = 'https://images.unsplash.com/photo-1547514701-42782101795e?w=1200&auto=format&fit=crop&q=85';
-  const response = await fetch(orangeUrl);
-  if (!response.ok) throw new Error('Could not retrieve the orange image fallback.');
+try { await access(orangePath); }
+catch {
+  const response = await fetch('https://images.unsplash.com/photo-1547514701-42782101795e?w=1200&auto=format&fit=crop&q=85');
+  if (!response.ok) throw new Error('Could not retrieve the orange fallback image.');
   await writeFile(orangePath, Buffer.from(await response.arrayBuffer()));
-  manifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: (await (await import('node:fs/promises')).stat(orangePath)).size });
 }
-if (!manifest.some(item => item.destination === orangePath)) {
-  const stat = await (await import('node:fs/promises')).stat(orangePath);
-  manifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: stat.size });
+if (!mediaManifest.some(item => item.destination === orangePath)) {
+  mediaManifest.push({ source: 'replacement-image (original 1.0 orange.jpg missing)', destination: orangePath, bytes: (await stat(orangePath)).size });
 }
+await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
+  sourceRepository: `https://github.com/${owner}/${sourceRepo}`,
+  sourceTreeSha,
+  migratedAt: new Date().toISOString(),
+  count: mediaManifest.length,
+  files: mediaManifest
+}, null, 2) + '\\n');
 
-
-const archives = tree.tree.filter(item => item.type === 'blob' && (
-  item.path.endsWith('.zip') ||
-  (item.path.endsWith('.map') && (
-    item.path.startsWith('finalfff-vercel/public/static/') ||
-    item.path.startsWith('FarmToForkLedger-Vercel/public/static/')
-  ))
-));
 const archiveManifest = [];
-for (const item of archives) {
-  const isZip = item.path.endsWith('.zip');
+for (const source of archiveSources) {
+  const bytes = await download(source);
+  const isZip = source.endsWith('.zip');
   const target = isZip
-    ? path.join('archive/legacy-packages', item.path.split('/').pop())
-    : path.join('archive/source-maps', item.path);
-  const url = `https://raw.githubusercontent.com/${owner}/${sourceRepo}/${branch}/${item.path.split('/').map(encodeURIComponent).join('/')}`;
-  const response = await fetch(url, { headers });
-  if (!response.ok) throw new Error(`Archive download failed (${response.status}): ${item.path}`);
-  const bytes = Buffer.from(await response.arrayBuffer());
+    ? path.join('archive/legacy-packages', source.split('/').pop())
+    : path.join('archive/source-maps', source);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes);
-  archiveManifest.push({ source: item.path, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: item.sha });
+  archiveManifest.push({ source, destination: target.replaceAll('\\\\', '/'), bytes: bytes.length, gitBlobSha: gitBlobSha(bytes) });
 }
 await mkdir('archive', { recursive: true });
 await writeFile('archive/archive-manifest.json', JSON.stringify({
   sourceRepository: `https://github.com/${owner}/${sourceRepo}`,
-  sourceTreeSha: tree.sha,
+  sourceTreeSha,
   count: archiveManifest.length,
   files: archiveManifest
-}, null, 2) + '\n');
-console.log(`Archived ${archiveManifest.length} original ZIP packages and source maps.`);
+}, null, 2) + '\\n');
 
-await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
-  sourceRepository: `https://github.com/${owner}/${sourceRepo}`,
-  sourceTreeSha: tree.sha,
-  migratedAt: new Date().toISOString(),
-  count: manifest.length,
-  files: manifest
-}, null, 2) + '\n');
-console.log(`Migrated ${manifest.length} original image assets into FarmToFork Ledger 2.0.`);
+console.log(`Migrated ${mediaManifest.length} media files and archived ${archiveManifest.length} original ZIP/source-map files.`);

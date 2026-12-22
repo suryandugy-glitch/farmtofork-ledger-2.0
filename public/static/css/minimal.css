@@ -1,0 +1,29 @@
+/* Quiet, editorial visual system. Existing application and workflows remain intact. */
+:root{--color-bg:#f7f8f6;--color-surface:#fff;--color-border:#e2e6e1;--color-primary:#183d2e;--color-primary-dark:#183d2e;--color-accent-lime:#d9ebcc;--shadow-sm:none;--shadow-md:0 8px 24px #183d2e0c;--shadow-lg:0 16px 40px #183d2e14}
+body{background:#f7f8f6!important;color:#202b24!important}
+.fluid-header,header{background:#fff!important;color:#183d2e!important;box-shadow:none!important;border-bottom:1px solid #e2e6e1!important}
+.brand-title-wrap b,.navbrand,.navbrand-fluid{color:#183d2e!important}
+.brand-title-wrap small{color:#526b59!important}
+.fluid-hero{background:#f0f4ed!important;color:#183d2e!important;padding:clamp(26px,4vw,54px) clamp(18px,5vw,76px)!important;border-bottom:1px solid #e2e6e1!important}
+.fluid-hero:after{display:none!important}
+.hero-desc{color:#536356!important}
+.hero-role-chip,.user-role-badge{background:#fff!important;color:#34533d!important;border-color:#dce4d9!important}
+.fluid-hero h1{font-size:clamp(32px,4.4vw,54px)!important;letter-spacing:-.045em!important}
+.brand-badge-pill,.hero-kicker-pill{background:#e0ecd9!important;color:#24452e!important}
+.fluid-metric-card,.fluid-product-card,.entry-fluid,.quick-role-ribbon,.fluid-filter-ribbon{box-shadow:none!important;border-radius:12px!important}
+.fluid-metric-card:hover,.fluid-product-card:hover{transform:none!important;box-shadow:var(--shadow-md)!important}
+.fluid-metric-card.ai-card{background:#f3f7f0!important}
+.fluid-product-card:hover .card-product-img-fluid{transform:none!important}
+.card-content-wrap{padding:16px!important}
+.btn-card-primary,.btn-submit-harvest,.primary,.login-submit-btn,.ai-trigger-btn,.ai-apply-price-btn{background:#214b35!important;color:white!important;border-color:#214b35!important;box-shadow:none!important}
+.quick-role-btn.active,.quick-role-btn:hover,.fluid-filter-pill.active{background:#214b35!important;color:white!important;border-color:#214b35!important}
+.fluid-modal-header,.ai-modal-header{background:#214b35!important}
+button:hover{transform:none!important}
+.ftf-tools{position:fixed;bottom:16px;right:16px;z-index:900;display:flex;gap:8px;align-items:center;background:#fff;color:#183d2e;border:1px solid #dce4d9;border-radius:12px;padding:8px;box-shadow:0 4px 18px #183d2e16;font:500 13px system-ui,sans-serif}
+.ftf-tools button{border:1px solid #dce4d9;background:#fff;color:#214b35;border-radius:8px;padding:8px 12px;cursor:pointer}
+.ftf-tools button:focus-visible{outline:2px solid #214b35;outline-offset:2px}
+.ftf-tools button:disabled{opacity:.5;cursor:wait}
+.ftf-tools .ftf-msg:empty{display:none}
+.theme-dark .ftf-tools,.dark .ftf-tools{background:#1b2118;color:#edf2e5}
+.theme-dark .ftf-tools button,.dark .ftf-tools button{background:#222a1e;color:#edf2e5}
+@media(max-width:600px){.ftf-tools{bottom:8px;right:8px;padding:5px}.ftf-tools button{padding:7px 9px}}

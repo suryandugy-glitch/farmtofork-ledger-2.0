@@ -1,0 +1,21 @@
+{
+  "name": "farmtofork-ledger-2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "FarmToFork Ledger 2.0 — traceability, QR verification, supply-chain workflows and price intelligence.",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "test": "node --test",
+    "build": "node -e \"console.log('Prebuilt React production assets are ready')\""
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.1",
+    "express": "^5.2.1",
+    "multer": "^2.4.0"
+  },
+  "engines": {
+    "node": ">=20.x"
+  }
+}

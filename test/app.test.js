@@ -47,6 +47,45 @@ test('migrated original product photos and QR assets are served locally', async 
   }
 });
 
+test('search, validation, upload guard and draft CRUD endpoints work', async () => {
+  const search = await fetch(base + '/api/products/search?q=honey');
+  assert.equal(search.status, 200);
+  assert.ok((await search.json()).some(p => p.name.toLowerCase().includes('honey')));
+
+  const validation = await fetch(base + '/api/products/validate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: 'Organic Tomato', category: 'plant', farm: 'Demo Farm', location: 'Nadia, West Bengal', farmerPrice: 20, retailPrice: 50 })
+  });
+  assert.equal(validation.status, 200);
+  assert.ok(Array.isArray((await validation.json()).warnings));
+
+  const upload = await fetch(base + '/api/upload', { method: 'POST' });
+  assert.equal(upload.status, 400);
+
+  const create = await fetch(base + '/api/products', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'farmer' },
+    body: JSON.stringify({ name: 'Draft Potato', category: 'plant', farm: 'Test Farm', location: 'Nadia, West Bengal', farmerPrice: 15, retailPrice: 40 })
+  });
+  assert.equal(create.status, 201);
+  const draft = await create.json();
+
+  const update = await fetch(base + '/api/products/' + draft.qrCode, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'farmer' },
+    body: JSON.stringify({ name: 'Updated Draft Potato', category: 'plant', farm: 'Test Farm', location: 'Nadia, West Bengal', farmerPrice: 16, retailPrice: 42 })
+  });
+  assert.equal(update.status, 200);
+  assert.equal((await update.json()).product.name, 'Updated Draft Potato');
+
+  const remove = await fetch(base + '/api/products/' + draft.qrCode, {
+    method: 'DELETE',
+    headers: { 'x-user-role': 'farmer' }
+  });
+  assert.equal(remove.status, 200);
+});
+
 test('health endpoint responds', async () => {
   const response = await fetch(base + '/api/health');
   assert.equal(response.status, 200);

@@ -102,7 +102,7 @@ Role-dependent demo requests use the `x-user-role` header (farmer, consumer, usd
 - **Blockchain-style identifiers:** Hash fields and audit concepts in the sample data are illustrative; this release does not write to a blockchain.
 - **Image assets:** The asset-sync script downloads the original tracked image assets and QR artwork into 2.0. The orange product image was missing from the original tracked asset directories, so the sync script supplies a clearly documented replacement image. The generated manifest records source paths and file hashes.
 
-## Original 1.0 documentation\n\nThe complete original README and Vercel deployment instructions are preserved in [`docs/ORIGINAL-1.0-README.md`](docs/ORIGINAL-1.0-README.md) and [`docs/ORIGINAL-VERCEL-PACKAGE-README.md`](docs/ORIGINAL-VERCEL-PACKAGE-README.md).\n\n## Project structure
+## Migration audit\n\nSee [`docs/MIGRATION-MAP.md`](docs/MIGRATION-MAP.md) for the file-by-file 1.0 → 2.0 migration record.\n\n## Original 1.0 documentation\n\nThe complete original README and Vercel deployment instructions are preserved in [`docs/ORIGINAL-1.0-README.md`](docs/ORIGINAL-1.0-README.md) and [`docs/ORIGINAL-VERCEL-PACKAGE-README.md`](docs/ORIGINAL-VERCEL-PACKAGE-README.md).\n\n## Project structure
 
 ```text
 api/

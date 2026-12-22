@@ -45,6 +45,7 @@ The earlier `FarmToForkLedger-Vercel/` package is preserved under `archive/early
 
 ## Intentionally not copied into the active app
 
-- The two ZIP deployment bundles are redundant compiled packages; their source code and required media are represented in the active app and archive. The original ZIPs remain available in the source repository.
-- Generated source maps are build/debug artifacts and are not required to run the app.
+- The two original ZIP deployment bundles are preserved under `archive/legacy-packages/` for reference; they are not used by the active 2.0 build.
+- Original generated source maps are preserved under `archive/source-maps/` for debugging; they are not loaded by the production app.
+- `archive/archive-manifest.json` records the original ZIP and source-map paths, byte sizes and source Git blob SHAs.
 - The original app's mutable product data is in-memory demo state. A Git migration can preserve bundled demo records, but it cannot recover runtime-created records that were never committed to the original repository.

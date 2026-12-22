@@ -9,9 +9,9 @@
 - Product catalogue, product detail views, search and category/status filters.
 - QR generation, demo QR gallery, camera scanning and image-based QR decoding.
 - Batch traceability, farm origin, harvest information, certifications, product photos and price breakdowns.
-- Role-based demo portals for Consumer, Farmer, USDA Reviewer, Aggregator and Retailer.
+- Role-based demo portals for Consumer, Farmer, Food-safety Reviewer (demo), Aggregator and Retailer.
 - Draft creation/editing/deletion, product validation and data mismatch warnings.
-- Simulated USDA submission, approval/correction workflow and downstream supply-chain handoff verification.
+- Simulated food-safety reviewer submission, approval/correction workflow and downstream supply-chain handoff verification.
 - Verification history, audit logs, batch status and consumer-facing provenance details.
 - AgriPrice pricing assessment: historical baseline matching, seasonal adjustment, farmer share, margin checks, fairness score, warnings and plain-language guidance.
 - AI audit dashboard, manual audit trigger, recent audit logs, historical-vs-current comparison and raw baselines.
@@ -96,7 +96,7 @@ Role-dependent demo requests use the `x-user-role` header (farmer, consumer, usd
 - **Bundled demo data:** The nine sample products and ten historical baselines are demonstration records, not live farm records or a verified government market feed.
 - **Ephemeral writes:** The original 1.0 implementation stores product changes in process memory. This preserves the original demo behavior, but records created or changed at runtime can disappear when a serverless instance is recycled and may not be shared across instances. Connect a persistent database before using real records.
 - **Demo authorization:** The `x-user-role` header can be forged by a client. Add real authentication and server-side authorization before exposing write operations publicly.
-- **Simulated review:** The USDA-labelled step is an application demonstration only. It is not connected to or endorsed by the USDA.
+- **Simulated review:** The food-safety review step is an application demonstration only. It is not connected to FSSAI or any government review system; the legacy API role key remains `usda` for compatibility.
 - **AI wording:** AgriPrice is a deterministic, rule-based pricing assessment against bundled historical reference data, not a trained ML model or live price prediction service.
 - **Background worker:** A recurring audit timer runs only in local development. Vercel serverless functions are ephemeral, so the dashboard uses an on-demand audit trigger there. Use a scheduled job/worker for continuous production audits.
 - **Blockchain-style identifiers:** Hash fields and audit concepts in the sample data are illustrative; this release does not write to a blockchain.

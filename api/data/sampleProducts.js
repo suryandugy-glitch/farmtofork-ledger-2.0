@@ -17,7 +17,7 @@ module.exports = [
     retailPrice: 250,
     certifications: ['Organic', 'Pesticide-free'],
     blockchainHash: '0xa3f5c7d8e2b1f94c9c2e',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/apple.jpg',
+    productImage: '/assets/apple.jpg',
     status: 'in-transit',
     verifications: [
       v('Anita Sharma, Green Valley Farm', 'Harvest lot and soil record uploaded. Batch weight: 520 kg. Grade A quality confirmed.', '2026-09-16T06:30:00+05:30'),
@@ -48,7 +48,7 @@ module.exports = [
     retailPrice: 500,
     certifications: ['Free-range', 'Antibiotic-free'],
     blockchainHash: '0xb8d2a5f3c9e71d4a1f4a',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/eggs.jpg',
+    productImage: '/assets/eggs.jpg',
     status: 'in-transit',
     verifications: [
       v('Rohan Patil, Sunny Meadow', 'Collection record verified. 240 eggs, Grade A. Antibiotic-free certification confirmed by vet.', '2026-09-18T05:00:00+05:30'),
@@ -79,7 +79,7 @@ module.exports = [
     retailPrice: 250,
     certifications: ['Organic', 'Non-GMO'],
     blockchainHash: '0xc1e7b4a9d2f538e63b8d',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/tomato.jpg',
+    productImage: '/assets/tomato.jpg',
     status: 'fully-verified',
     verifications: [
       v('Meera Kulkarni, Heritage Gardens', 'Harvest record verified. 180 kg mixed heirloom varieties. Organic soil records uploaded.', '2026-09-17T07:00:00+05:30'),
@@ -112,7 +112,7 @@ module.exports = [
     retailPrice: 1150,
     certifications: ['GI Tagged', 'Naturally Ripened', 'Zero Carbide'],
     blockchainHash: '0xd4a8f9c1e3b2718a5e01',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/mango.jpg',
+    productImage: '/assets/mango.jpg',
     status: 'fully-verified',
     verifications: [
       v('Sanjay Sawant, Konkan Orchard', 'Harvest lot logged. Tree-ripened Alphonso mangoes, brix sweetness 19.5 confirmed.', '2026-09-19T06:15:00+05:30'),
@@ -145,7 +145,7 @@ module.exports = [
     retailPrice: 90,
     certifications: ['A2 Beta-Casein Certified', 'Pasture Grass-fed', 'Antibiotic-Free'],
     blockchainHash: '0xe5b9a7c2d4f3819b6f12',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/milk.jpg',
+    productImage: '/assets/milk.jpg',
     status: 'in-transit',
     verifications: [
       v('Balwinder Singh, Vedic Roots Dairy', 'Morning milking logged. 450 Liters, 4.4% Fat, 8.8% SNF, zero adulteration tested.', '2026-09-20T05:00:00+05:30'),
@@ -176,7 +176,7 @@ module.exports = [
     retailPrice: 650,
     certifications: ['Wild Harvested', 'Raw & Unheated', 'Zero C4 Sugar'],
     blockchainHash: '0xf6c1b8d3e5a4920c7a23',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/honey.jpg',
+    productImage: '/assets/honey.jpg',
     status: 'fully-verified',
     verifications: [
       v('Subrata Mandal, Beekeepers Cooperative', 'Harvested from wild mangrove Apis dorsata combs. Moisture content 18.2%, zero heating.', '2026-09-15T08:00:00+05:30'),
@@ -209,7 +209,7 @@ module.exports = [
     retailPrice: 280,
     certifications: ['Certified Organic', 'Zero Chemical Spray', 'Brix 12.0 Sweet'],
     blockchainHash: '0x17d2c9e4f6b5031d8b34',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/strawberry.jpg',
+    productImage: '/assets/strawberry.jpg',
     status: 'in-transit',
     verifications: [
       v('Prashant Shinde, Highland Berry', 'Morning hand-picked lot. 320 kg fresh Sweet Charlie & Winter Dawn varieties.', '2026-09-19T06:00:00+05:30'),
@@ -240,7 +240,7 @@ module.exports = [
     retailPrice: 550,
     certifications: ['Pasture-Raised Herd', 'Non-GMO Feed', 'Aged 60 Days'],
     blockchainHash: '0x28e3d0f5a7c6142e9c45',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/cheese.jpg',
+    productImage: '/assets/cheese.jpg',
     status: 'fully-verified',
     verifications: [
       v('David Thomas, Blue Mountain Creamery', 'Small-batch 60-day cave aging complete. Lot weight: 80 kg. Moisture & ph verified.', '2026-09-14T09:00:00+05:30'),
@@ -273,7 +273,7 @@ module.exports = [
     retailPrice: 105,
     certifications: ['Naturally Sweet', 'Wax-Free', 'Organic India Certified'],
     blockchainHash: '0x39f4e1a6b8d7253f0d56',
-    productImage: 'https://raw.githubusercontent.com/suryandugy-glitch/farmtofork-ledger/main/finalfff-vercel/public/assets/orange.jpg',
+    productImage: '/assets/orange.jpg',
     status: 'in-transit',
     verifications: [
       v('Ramesh Deshmukh, Orange City Agro', 'Harvest lot logged. 1200 kg hand-sorted Nagpur mandarin oranges. Zero artificial wax.', '2026-09-18T07:00:00+05:30'),

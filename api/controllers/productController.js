@@ -16,7 +16,7 @@ const clean = p => {
   };
 };
 const role  = req => (req.headers['x-user-role'] || '').toLowerCase();
-const staffOnly  = req => role(req) && role(req) !== 'consumer';
+const staffOnly  = req => role(req) === 'farmer';
 const exactRole  = (req, expected) => role(req) === expected;
 
 /* ── data-mismatch validation ── */
@@ -195,12 +195,12 @@ exports.validateProductData = (req, res) => {
 
 exports.addProduct = (req, res) => {
   if (!staffOnly(req)) return res.status(403).json({ message: 'Consumer accounts cannot create or change ledger records.' });
-  const b = req.body;
+  const b = req.body || {};
   if (!b.name || !b.farm || !b.location) return res.status(400).json({ message: 'Name, farm and location are required.' });
 
   const dataWarnings = validateProduct(b);
 
-  const id = Date.now().toString();
+  const id = Date.now().toString() + Math.random().toString(36).slice(2, 8);
   const p = {
     id,
     name: b.name,
@@ -242,7 +242,7 @@ exports.updateProduct = (req, res) => {
   if (!staffOnly(req)) return res.status(403).json({ message: 'Consumer accounts cannot modify ledger records.' });
   const p = products.find(x => x.qrCode === req.params.qrCode);
   if (!p) return res.status(404).json({ message: 'Batch not found.' });
-  if (p.status !== 'draft') return res.status(409).json({ message: 'Only draft harvest records can be modified.' });
+  if (!['draft', 'usda-correction-required'].includes(p.status)) return res.status(409).json({ message: 'Only drafts or records returned for correction can be modified.' });
   const b = req.body;
   if (!b.name || !b.farm || !b.location) return res.status(400).json({ message: 'Name, farm and location are required.' });
 
@@ -254,6 +254,11 @@ exports.updateProduct = (req, res) => {
   p.category = b.category || p.category;
   p.farmerPrice = Number(b.farmerPrice) || 0;
   p.retailPrice = Number(b.retailPrice) || 0;
+  if (b.harvestDate !== undefined) p.harvestDate = b.harvestDate;
+  if (b.aggregatorMargin !== undefined) p.aggregatorMargin = Number(b.aggregatorMargin) || 0;
+  if (b.retailerMargin !== undefined) p.retailerMargin = Number(b.retailerMargin) || 0;
+  if (typeof b.certifications === 'string') p.certifications = b.certifications.split(',').map(x => x.trim()).filter(Boolean);
+  if (p.status === 'usda-correction-required') { p.status = 'draft'; p.nextVerifier = 'farmer'; }
   p.dataWarnings = dataWarnings;
   if (b.productImage) p.productImage = b.productImage; // update image if a new one was uploaded
   p.aiAssessment = aiPricingModel.evaluateProductPricing(p);
@@ -309,9 +314,10 @@ exports.submitToUsda = (req, res) => {
 exports.usdaReview = (req, res) => {
   if (!exactRole(req, 'usda')) return res.status(403).json({ message: 'Only the USDA reviewer demo account can perform this review.' });
   const p = products.find(x => x.qrCode === req.params.qrCode);
-  const { approved, note } = req.body;
+  const { approved, note } = req.body || {};
+  if (typeof approved !== 'boolean') return res.status(400).json({ message: 'approved must be a boolean.' });
   if (!p) return res.status(404).json({ message: 'Batch not found.' });
-  if (p.nextVerifier !== 'usda') return res.status(409).json({ message: 'This batch is not awaiting USDA review.' });
+  if (p.status !== 'awaiting-usda' || p.nextVerifier !== 'usda') return res.status(409).json({ message: 'This batch is not awaiting USDA review.' });
 
   // USDA data-consistency check
   const usdaWarnings = validateProduct(p);
@@ -336,7 +342,7 @@ exports.usdaReview = (req, res) => {
 const next = { aggregator: 'retailer', retailer: null };
 exports.verifyProduct = (req, res) => {
   const p = products.find(x => x.qrCode === req.params.qrCode);
-  const r = req.body.role;
+  const r = (req.body || {}).role;
   if (!exactRole(req, r)) return res.status(403).json({ message: 'Role verification failed.' });
   if (!p) return res.status(404).json({ message: 'No ledger batch found.' });
   if (!next.hasOwnProperty(r)) return res.status(400).json({ message: 'This role cannot verify a chain handoff.' });

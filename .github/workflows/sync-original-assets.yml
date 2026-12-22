@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: original-assets-migration
+  cancel-in-progress: false
 jobs:
   migrate-assets:
     runs-on: ubuntu-latest
@@ -29,5 +32,6 @@ jobs:
             echo "No asset changes to commit."
           else
             git commit -m "assets: migrate original FarmToFork 1.0 media and QR codes"
+            git pull --rebase origin main
             git push
           fi

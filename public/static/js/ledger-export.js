@@ -14,7 +14,7 @@
   const cell = value => {
     let s = String(value ?? '');
     // Prevent spreadsheet programs from interpreting text as formulas.
-    if (/^[\\s]*[=+@-]/.test(s)) s = "'" + s;
+    if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   };
   button.addEventListener('click', async () => {
@@ -26,8 +26,8 @@
       const rows = await response.json();
       if (!Array.isArray(rows)) throw new Error('Unexpected ledger response');
       const fields = ['batchId','qrCode','name','category','farm','location','harvestDate','farmerPrice','aggregatorMargin','retailerMargin','retailPrice','status'];
-      const csv = [fields.map(cell).join(','), ...rows.map(row => fields.map(key => cell(row[key])).join(','))].join('\\r\\n');
-      const url = URL.createObjectURL(new Blob(['\\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+      const csv = [fields.map(cell).join(','), ...rows.map(row => fields.map(key => cell(row[key])).join(','))].join('\r\n');
+      const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
       const a = document.createElement('a');
       a.href = url; a.download = 'farmtofork-ledger.csv';
       document.body.append(a); a.click(); a.remove();

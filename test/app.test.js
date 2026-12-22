@@ -45,6 +45,68 @@ test('historical baselines and pricing engine are available', async () => {
   assert.ok(result.historicalBaseline);
 });
 
+test('AI audit can be triggered on demand', async () => {
+  const response = await fetch(base + '/api/ai/trigger-run', { method: 'POST' });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.ok(result.status.cyclesCompleted >= 1);
+  assert.ok(result.status.totalAuditedRecords >= 9);
+});
+
+test('consumer role cannot create a ledger batch', async () => {
+  const response = await fetch(base + '/api/products', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'consumer' },
+    body: JSON.stringify({ name: 'Demo Tomato', farm: 'Demo Farm', location: 'Nadia, West Bengal', farmerPrice: 100, retailPrice: 220 })
+  });
+  assert.equal(response.status, 403);
+});
+
+test('farmer → USDA → aggregator → retailer workflow completes', async () => {
+  const create = await fetch(base + '/api/products', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'farmer' },
+    body: JSON.stringify({
+      name: 'Tomato Batch Test', category: 'plant', farm: 'Test Farm',
+      location: 'Nadia, West Bengal', harvestDate: new Date().toISOString().slice(0, 10),
+      farmerPrice: 100, aggregatorMargin: 40, retailerMargin: 80, retailPrice: 220
+    })
+  });
+  assert.equal(create.status, 201);
+  const draft = await create.json();
+  const code = draft.qrCode;
+
+  const submit = await fetch(base + '/api/products/' + code + '/submit-usda', {
+    method: 'POST', headers: { 'x-user-role': 'farmer' }
+  });
+  assert.equal(submit.status, 200);
+  assert.equal((await submit.json()).nextVerifier, 'usda');
+
+  const review = await fetch(base + '/api/products/' + code + '/usda-review', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'usda' },
+    body: JSON.stringify({ approved: true, note: 'Automated test review' })
+  });
+  assert.equal(review.status, 200);
+  assert.equal((await review.json()).nextVerifier, 'aggregator');
+
+  const aggregator = await fetch(base + '/api/products/' + code + '/verify', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'aggregator' },
+    body: JSON.stringify({ role: 'aggregator' })
+  });
+  assert.equal(aggregator.status, 200);
+  assert.equal((await aggregator.json()).nextVerifier, 'retailer');
+
+  const retailer = await fetch(base + '/api/products/' + code + '/verify', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-user-role': 'retailer' },
+    body: JSON.stringify({ role: 'retailer' })
+  });
+  assert.equal(retailer.status, 200);
+  assert.equal((await retailer.json()).status, 'fully-verified');
+});
+
 test('QR lookup returns a known sample batch', async () => {
   const response = await fetch(base + '/api/products/FTF-001-APPLE-20260919');
   assert.equal(response.status, 200);

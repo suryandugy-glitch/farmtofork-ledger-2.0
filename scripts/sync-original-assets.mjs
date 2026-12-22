@@ -9,6 +9,7 @@ const sourceTreeSha = '4d2b8738e9c886692d72f1cee870fc41f8a13498';
 const headers = { 'User-Agent': 'FarmToFork-Ledger-2.0-asset-migration' };
 
 // Explicit source inventory avoids GitHub API rate limits and makes the migration reproducible.
+// This sync is also safe to re-run: it overwrites tracked copies and refreshes both manifests.
 const imageSources = [
   'FarmToForkLedger-Vercel/public/assets/apple.jpg',
   'FarmToForkLedger-Vercel/public/assets/eggs.jpg',

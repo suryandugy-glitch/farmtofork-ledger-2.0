@@ -1,0 +1,33 @@
+name: Sync original FarmToFork assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-original-assets.mjs"
+      - ".github/workflows/sync-original-assets.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Download original 1.0 media and QR artwork
+        run: node scripts/sync-original-assets.mjs
+      - name: Commit migrated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets public/demo-gallery public/qr-archive public/legacy-assets public/migrated-assets-manifest.json
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+          else
+            git commit -m "assets: migrate original FarmToFork 1.0 media and QR codes"
+            git push
+          fi

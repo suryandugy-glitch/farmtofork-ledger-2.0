@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/assets public/demo-gallery public/qr-archive public/legacy-assets public/migrated-assets-manifest.json
+          git add public/assets public/demo-gallery public/qr-archive public/legacy-assets public/migrated-assets-manifest.json archive
           if git diff --cached --quiet; then
             echo "No asset changes to commit."
           else

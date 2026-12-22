@@ -115,7 +115,7 @@ await writeFile('public/migrated-assets-manifest.json', JSON.stringify({
   migratedAt: new Date().toISOString(),
   count: mediaManifest.length,
   files: mediaManifest
-}, null, 2) + '\\n');
+}, null, 2) + '\n');
 
 const archiveManifest = [];
 for (const source of archiveSources) {
@@ -134,6 +134,6 @@ await writeFile('archive/archive-manifest.json', JSON.stringify({
   sourceTreeSha,
   count: archiveManifest.length,
   files: archiveManifest
-}, null, 2) + '\\n');
+}, null, 2) + '\n');
 
 console.log(`Migrated ${mediaManifest.length} media files and archived ${archiveManifest.length} original ZIP/source-map files.`);

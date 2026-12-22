@@ -4,8 +4,8 @@
 
 ## What is carried forward from 1.0
 
-- Nine bundled sample product batches: apples, eggs, tomatoes, mangoes, milk, honey, strawberries, cheese and oranges.
-- Ten historical commodity price baselines, including seasonal factors, regional reference ranges and observation counts.
+- Nine clearly labelled, synthetic Indian supply-chain demo batches: Shimla apples, Baramati eggs, Nashik tomatoes, frozen Ratnagiri mango pulp, Karnal milk, Sundarbans honey, Mahabaleshwar strawberries, Nilgiri goat cheese and Nagpur oranges. Each record includes a unit, quantity, farm/location, batch ID, indicative price split, sample verification history and audit events.
+- Ten synthetic price-reference profiles with explicit units and seasonal multipliers. Observation counts are set to zero because these are illustrative test inputs, not collected market observations.
 - Product catalogue, product detail views, search and category/status filters.
 - QR generation, demo QR gallery, camera scanning and image-based QR decoding.
 - Batch traceability, farm origin, harvest information, certifications, product photos and price breakdowns.
@@ -18,11 +18,11 @@
 - Product image upload endpoint (5 MB maximum; image data is returned as a data URL).
 - English/Spanish language toggle and light/dark theme preference.
 
-The original product photos, logo, QR gallery, nine product-demo photographs and legacy QR files are copied into this repository under `public/assets/`, `public/demo-gallery/`, `public/qr-archive/` and `public/legacy-assets/`. A source-to-destination manifest is generated at `public/migrated-assets-manifest.json`. Product and benchmark demo records are bundled under `api/data/`.
+The product photos, logo, QR gallery, nine product-demo photographs and legacy QR files are copied into this repository under `public/assets/`, `public/demo-gallery/`, `public/qr-archive/` and `public/legacy-assets/`. A source-to-destination manifest is generated at `public/migrated-assets-manifest.json`. Product and benchmark demo records are bundled under `api/data/`.
 
 ## 2.0 UI/UX changes
 
-- New charcoal, warm-neutral and fresh-lime visual identity.
+- Cellar Studio-inspired editorial brutalism: warm paper surfaces, ink-black outlines, sage/lime accents, expressive typography, sharp bento cards and offset shadows.
 - Updated typography, spacing, surface hierarchy, cards, forms, modals, filters and action controls.
 - Responsive layouts for desktop, tablet and mobile.
 - Stronger focus-visible states and reduced-motion support.
@@ -126,3 +126,8 @@ Original project: https://github.com/suryandugy-glitch/farmtofork-ledger
 Version 2.0: https://github.com/suryandugy-glitch/farmtofork-ledger-2.0
 
 Created by Suryandu Ganguly.
+
+
+## Demo data and pricing disclaimer
+
+The bundled catalogue and reference-price profiles are synthetic examples created for interface demonstrations and automated tests. They are not live mandi/APMC prices, verified supplier records, official certifications, or independently authenticated inspection results. Price units are recorded per kg, litre, tray, jar, punnet or wheel as applicable; do not compare values across unlike units. The demo workflow uses simulated reviewer and handoff events. No real FSSAI approval, sensor telemetry, or on-chain transaction is represented by these sample records.

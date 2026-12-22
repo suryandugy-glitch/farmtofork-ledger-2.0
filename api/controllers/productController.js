@@ -16,7 +16,7 @@ const clean = p => {
   };
 };
 const role  = req => (req.headers['x-user-role'] || '').toLowerCase();
-const staffOnly  = req => role(req) && role(req) !== 'consumer';
+const staffOnly  = req => role(req) === 'farmer';
 const exactRole  = (req, expected) => role(req) === expected;
 
 /* ── data-mismatch validation ── */
@@ -195,12 +195,12 @@ exports.validateProductData = (req, res) => {
 
 exports.addProduct = (req, res) => {
   if (!staffOnly(req)) return res.status(403).json({ message: 'Consumer accounts cannot create or change ledger records.' });
-  const b = req.body;
+  const b = req.body || {};
   if (!b.name || !b.farm || !b.location) return res.status(400).json({ message: 'Name, farm and location are required.' });
 
   const dataWarnings = validateProduct(b);
 
-  const id = Date.now().toString();
+  const id = Date.now().toString() + Math.random().toString(36).slice(2, 8);
   const p = {
     id,
     name: b.name,
@@ -231,7 +231,7 @@ exports.addProduct = (req, res) => {
   if (dataWarnings.length > 0) {
     return res.status(201).json({
       ...clean(p),
-      message: `⚠️ Draft created — but ${dataWarnings.length} data warning(s) were detected in your submission. Please review and correct the flagged fields before submitting to USDA.`,
+      message: `⚠️ Draft created — but ${dataWarnings.length} data warning(s) were detected in your submission. Please review and correct the flagged fields before submitting for food-safety review.`,
       dataWarnings,
     });
   }
@@ -242,7 +242,7 @@ exports.updateProduct = (req, res) => {
   if (!staffOnly(req)) return res.status(403).json({ message: 'Consumer accounts cannot modify ledger records.' });
   const p = products.find(x => x.qrCode === req.params.qrCode);
   if (!p) return res.status(404).json({ message: 'Batch not found.' });
-  if (p.status !== 'draft') return res.status(409).json({ message: 'Only draft harvest records can be modified.' });
+  if (!['draft', 'usda-correction-required'].includes(p.status)) return res.status(409).json({ message: 'Only drafts or records returned for correction can be modified.' });
   const b = req.body;
   if (!b.name || !b.farm || !b.location) return res.status(400).json({ message: 'Name, farm and location are required.' });
 
@@ -254,6 +254,11 @@ exports.updateProduct = (req, res) => {
   p.category = b.category || p.category;
   p.farmerPrice = Number(b.farmerPrice) || 0;
   p.retailPrice = Number(b.retailPrice) || 0;
+  if (b.harvestDate !== undefined) p.harvestDate = b.harvestDate;
+  if (b.aggregatorMargin !== undefined) p.aggregatorMargin = Number(b.aggregatorMargin) || 0;
+  if (b.retailerMargin !== undefined) p.retailerMargin = Number(b.retailerMargin) || 0;
+  if (typeof b.certifications === 'string') p.certifications = b.certifications.split(',').map(x => x.trim()).filter(Boolean);
+  if (p.status === 'usda-correction-required') { p.status = 'draft'; p.nextVerifier = 'farmer'; }
   p.dataWarnings = dataWarnings;
   if (b.productImage) p.productImage = b.productImage; // update image if a new one was uploaded
   p.aiAssessment = aiPricingModel.evaluateProductPricing(p);
@@ -261,7 +266,7 @@ exports.updateProduct = (req, res) => {
 
   if (dataWarnings.length > 0) {
     return res.json({
-      message: `⚠️ Record modified — but ${dataWarnings.length} data warning(s) were detected. Please review and correct the flagged fields before submitting to USDA.`,
+      message: `⚠️ Record modified — but ${dataWarnings.length} data warning(s) were detected. Please review and correct the flagged fields before submitting for food-safety review.`,
       product: p,
       dataWarnings,
     });
@@ -280,12 +285,12 @@ exports.deleteProduct = (req, res) => {
 };
 
 exports.submitToUsda = (req, res) => {
-  if (!exactRole(req, 'farmer')) return res.status(403).json({ message: 'Only the farmer demo account can submit a harvest to USDA review.' });
+  if (!exactRole(req, 'farmer')) return res.status(403).json({ message: 'Only the farmer demo account can submit a harvest for food-safety review.' });
   const p = products.find(x => x.qrCode === req.params.qrCode);
   if (!p) return res.status(404).json({ message: 'Batch not found.' });
-  if (p.status !== 'draft') return res.status(409).json({ message: 'Only draft records can be submitted to USDA.' });
+  if (p.status !== 'draft') return res.status(409).json({ message: 'Only draft records can be submitted for food-safety review.' });
 
-  // Re-validate before USDA submission — alert farmer of any issues
+  // Re-validate before food-safety review — alert farmer of any issues
   const dataWarnings = validateProduct(p);
   if (dataWarnings.length > 0) {
     p.dataWarnings = dataWarnings;
@@ -293,27 +298,28 @@ exports.submitToUsda = (req, res) => {
 
   p.status = 'awaiting-usda';
   p.nextVerifier = 'usda';
-  p.verifications.push({ actor: 'Farmer producer', note: 'Harvest details submitted for USDA review.', timestamp: new Date().toISOString() });
-  audit(p, 'Farmer', 'Submitted to USDA', 'Harvest record, standards and pricing information sent for simulated USDA testing.');
+  p.verifications.push({ actor: 'Farmer producer', note: 'Harvest details submitted for food-safety review.', timestamp: new Date().toISOString() });
+  audit(p, 'Farmer', 'Submitted for food-safety review', 'Harvest record, standards and pricing information sent for simulated food-safety review.');
 
   if (dataWarnings.length > 0) {
     return res.json({
       ...p,
-      message: `⚠️ Submitted to USDA — but ${dataWarnings.length} data warning(s) were detected. USDA may request corrections. Please review the warnings below.`,
+      message: `⚠️ Submitted for food-safety review — but ${dataWarnings.length} data warning(s) were detected. The reviewer may request corrections. Please review the warnings below.`,
       dataWarnings,
     });
   }
-  res.json({ ...p, message: 'Successfully submitted to USDA review.' });
+  res.json({ ...p, message: 'Successfully submitted to food-safety review.' });
 };
 
 exports.usdaReview = (req, res) => {
-  if (!exactRole(req, 'usda')) return res.status(403).json({ message: 'Only the USDA reviewer demo account can perform this review.' });
+  if (!exactRole(req, 'usda')) return res.status(403).json({ message: 'Only the food-safety reviewer demo account can perform this review.' });
   const p = products.find(x => x.qrCode === req.params.qrCode);
-  const { approved, note } = req.body;
+  const { approved, note } = req.body || {};
+  if (typeof approved !== 'boolean') return res.status(400).json({ message: 'approved must be a boolean.' });
   if (!p) return res.status(404).json({ message: 'Batch not found.' });
-  if (p.nextVerifier !== 'usda') return res.status(409).json({ message: 'This batch is not awaiting USDA review.' });
+  if (p.status !== 'awaiting-usda' || p.nextVerifier !== 'usda') return res.status(409).json({ message: 'This batch is not awaiting food-safety review.' });
 
-  // USDA data-consistency check
+  // Food-safety data-consistency check
   const usdaWarnings = validateProduct(p);
   if (usdaWarnings.length > 0 && approved) {
     // flag warnings even on approve
@@ -323,12 +329,12 @@ exports.usdaReview = (req, res) => {
   if (approved) {
     p.status = 'usda-approved';
     p.nextVerifier = 'aggregator';
-    p.verifications.push({ actor: 'USDA Food Safety Desk (demo)', note: note || 'Demo USDA review passed: harvest data, declared standards and lot identifiers matched.', timestamp: new Date().toISOString() });
-    audit(p, 'USDA Food Safety Desk (demo)', 'Approved', 'Independent second-step review completed. Released to aggregator.');
+    p.verifications.push({ actor: 'Food-safety reviewer (demo)', note: note || 'Demo food-safety review passed: harvest data, declared standards and lot identifiers matched.', timestamp: new Date().toISOString() });
+    audit(p, 'Food-safety reviewer (demo)', 'Approved', 'Independent second-step review completed. Released to aggregator.');
   } else {
     p.status = 'usda-correction-required';
     p.nextVerifier = 'farmer';
-    audit(p, 'USDA Food Safety Desk (demo)', 'Correction requested', note || 'Information mismatch found. Farmer must amend and resubmit.');
+    audit(p, 'Food-safety reviewer (demo)', 'Correction requested', note || 'Information mismatch found. Farmer must amend and resubmit.');
   }
   res.json({ ...p, dataWarnings: usdaWarnings });
 };
@@ -336,7 +342,7 @@ exports.usdaReview = (req, res) => {
 const next = { aggregator: 'retailer', retailer: null };
 exports.verifyProduct = (req, res) => {
   const p = products.find(x => x.qrCode === req.params.qrCode);
-  const r = req.body.role;
+  const r = (req.body || {}).role;
   if (!exactRole(req, r)) return res.status(403).json({ message: 'Role verification failed.' });
   if (!p) return res.status(404).json({ message: 'No ledger batch found.' });
   if (!next.hasOwnProperty(r)) return res.status(400).json({ message: 'This role cannot verify a chain handoff.' });

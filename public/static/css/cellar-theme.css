@@ -1,0 +1,23 @@
+/* Cellar Studio-inspired: dark botanical surfaces, lime accents, precise typography. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#080f0e;--surface:#101a17;--surface-2:#16221d;--line:#2b3931;--ink:#f2f6ee;--muted:#b6c3b9;--accent:#b8f17e;--color-bg:#080f0e;--color-surface:#101a17;--color-border:#2b3931;--color-primary:#b8f17e;--font-primary:'DM Sans',system-ui,sans-serif;--font-heading:'Space Grotesk',system-ui,sans-serif}
+body,#root{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--font-primary)!important}
+.fluid-header,header{background:#080f0e!important;color:var(--ink)!important;border-color:var(--line)!important}
+.brand-title-wrap b,.navbrand,.navbrand-fluid{color:var(--ink)!important}.brand-title-wrap small{color:var(--accent)!important}
+.fluid-hero{background:radial-gradient(ellipse at 85% 40%,#183326,transparent 60%),#080f0e!important;color:var(--ink)!important;padding:clamp(32px,5vw,68px) clamp(18px,5vw,76px)!important;border-color:var(--line)!important}
+.fluid-hero h1{font-family:var(--font-heading)!important;letter-spacing:-.06em!important;color:var(--ink)!important}.hero-desc{color:var(--muted)!important}
+.hero-role-chip,.user-role-badge{background:#16221d!important;color:var(--ink)!important;border-color:var(--line)!important}
+.brand-badge-pill,.hero-kicker-pill{background:var(--accent)!important;color:#12220d!important}
+.fluid-metric-card,.fluid-product-card,.entry-fluid,.quick-role-ribbon,.fluid-filter-ribbon,.fluid-modal-card,.ai-modal-container,.login-fluid-card,.ai-metric-box,.ai-stat-card,.detail-section,.audit-route-box,.card-audit-details,.card-revenue-bar-box,.ai-verdict-box,.ai-log-row,.empty-catalog-state{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+.fluid-metric-card.ai-card,.card-media-wrap{background:var(--surface-2)!important}
+.fluid-metric-card:hover,.fluid-product-card:hover{border-color:#58734e!important;transform:none!important;box-shadow:none!important}
+.card-title-row h2,.entry-header-row h2,.metric-primary-val,.metric-meta h4,.crb-header b,.audit-route-header strong,.ai-modal-title h3{color:var(--ink)!important}
+.metric-sublabel,.metric-meta h4,.quick-role-label,.form-field label,.login-subtitle{color:var(--muted)!important}
+.form-field input,.form-field select,.entry input,.entry select,.login-input-group input{background:#0c1511!important;color:var(--ink)!important;border-color:var(--line)!important}
+.quick-role-btn,.fluid-filter-pill,.role-btn-card,.shortcut-chips button{background:var(--surface-2)!important;color:var(--muted)!important;border-color:var(--line)!important}
+.quick-role-btn.active,.fluid-filter-pill.active,.btn-card-primary,.btn-submit-harvest,.primary,.login-submit-btn,.ai-trigger-btn,.ai-apply-price-btn,.ai-header-btn-fluid{background:var(--accent)!important;color:#12220d!important;border-color:var(--accent)!important}
+.fluid-modal-header,.ai-modal-header{background:#16221d!important;color:var(--ink)!important}
+.login-fluid-container{background:var(--bg)!important}
+.ftf-tools{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}.ftf-tools button{background:var(--surface-2)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.card-action-bar,.ai-tabs{border-color:var(--line)!important}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

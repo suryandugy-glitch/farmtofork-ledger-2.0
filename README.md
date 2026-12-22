@@ -4,25 +4,25 @@
 
 ## What is carried forward from 1.0
 
-- Nine bundled sample product batches: apples, eggs, tomatoes, mangoes, milk, honey, strawberries, cheese and oranges.
-- Ten historical commodity price baselines, including seasonal factors, regional reference ranges and observation counts.
+- Nine clearly labelled, synthetic Indian supply-chain demo batches: Shimla apples, Baramati eggs, Nashik tomatoes, frozen Ratnagiri mango pulp, Karnal milk, Sundarbans honey, Mahabaleshwar strawberries, Nilgiri goat cheese and Nagpur oranges. Each record includes a unit, quantity, farm/location, batch ID, indicative price split, sample verification history and audit events.
+- Ten synthetic price-reference profiles with explicit units and seasonal multipliers. Observation counts are set to zero because these are illustrative test inputs, not collected market observations.
 - Product catalogue, product detail views, search and category/status filters.
 - QR generation, demo QR gallery, camera scanning and image-based QR decoding.
 - Batch traceability, farm origin, harvest information, certifications, product photos and price breakdowns.
-- Role-based demo portals for Consumer, Farmer, USDA Reviewer, Aggregator and Retailer.
+- Role-based demo portals for Consumer, Farmer, Food-safety Reviewer (demo), Aggregator and Retailer.
 - Draft creation/editing/deletion, product validation and data mismatch warnings.
-- Simulated USDA submission, approval/correction workflow and downstream supply-chain handoff verification.
+- Simulated food-safety reviewer submission, approval/correction workflow and downstream supply-chain handoff verification.
 - Verification history, audit logs, batch status and consumer-facing provenance details.
 - AgriPrice pricing assessment: historical baseline matching, seasonal adjustment, farmer share, margin checks, fairness score, warnings and plain-language guidance.
 - AI audit dashboard, manual audit trigger, recent audit logs, historical-vs-current comparison and raw baselines.
 - Product image upload endpoint (5 MB maximum; image data is returned as a data URL).
 - English/Spanish language toggle and light/dark theme preference.
 
-The original product photos, logo, QR gallery, nine product-demo photographs and legacy QR files are copied into this repository under `public/assets/`, `public/demo-gallery/`, `public/qr-archive/` and `public/legacy-assets/`. A source-to-destination manifest is generated at `public/migrated-assets-manifest.json`. Product and benchmark demo records are bundled under `api/data/`.
+The product photos, logo, QR gallery, nine product-demo photographs and legacy QR files are copied into this repository under `public/assets/`, `public/demo-gallery/`, `public/qr-archive/` and `public/legacy-assets/`. A source-to-destination manifest is generated at `public/migrated-assets-manifest.json`. Product and benchmark demo records are bundled under `api/data/`.
 
 ## 2.0 UI/UX changes
 
-- New charcoal, warm-neutral and fresh-lime visual identity.
+- Cellar Studio-inspired editorial brutalism: warm paper surfaces, ink-black outlines, sage/lime accents, expressive typography, sharp bento cards and offset shadows.
 - Updated typography, spacing, surface hierarchy, cards, forms, modals, filters and action controls.
 - Responsive layouts for desktop, tablet and mobile.
 - Stronger focus-visible states and reduced-motion support.
@@ -96,7 +96,7 @@ Role-dependent demo requests use the `x-user-role` header (farmer, consumer, usd
 - **Bundled demo data:** The nine sample products and ten historical baselines are demonstration records, not live farm records or a verified government market feed.
 - **Ephemeral writes:** The original 1.0 implementation stores product changes in process memory. This preserves the original demo behavior, but records created or changed at runtime can disappear when a serverless instance is recycled and may not be shared across instances. Connect a persistent database before using real records.
 - **Demo authorization:** The `x-user-role` header can be forged by a client. Add real authentication and server-side authorization before exposing write operations publicly.
-- **Simulated review:** The USDA-labelled step is an application demonstration only. It is not connected to or endorsed by the USDA.
+- **Simulated review:** The food-safety review step is an application demonstration only. It is not connected to FSSAI or any government review system; the legacy API role key remains `usda` for compatibility.
 - **AI wording:** AgriPrice is a deterministic, rule-based pricing assessment against bundled historical reference data, not a trained ML model or live price prediction service.
 - **Background worker:** A recurring audit timer runs only in local development. Vercel serverless functions are ephemeral, so the dashboard uses an on-demand audit trigger there. Use a scheduled job/worker for continuous production audits.
 - **Blockchain-style identifiers:** Hash fields and audit concepts in the sample data are illustrative; this release does not write to a blockchain.
@@ -126,3 +126,8 @@ Original project: https://github.com/suryandugy-glitch/farmtofork-ledger
 Version 2.0: https://github.com/suryandugy-glitch/farmtofork-ledger-2.0
 
 Created by Suryandu Ganguly.
+
+
+## Demo data and pricing disclaimer
+
+The bundled catalogue and reference-price profiles are synthetic examples created for interface demonstrations and automated tests. They are not live mandi/APMC prices, verified supplier records, official certifications, or independently authenticated inspection results. Price units are recorded per kg, litre, tray, jar, punnet or wheel as applicable; do not compare values across unlike units. The demo workflow uses simulated reviewer and handoff events. No real FSSAI approval, sensor telemetry, or on-chain transaction is represented by these sample records.

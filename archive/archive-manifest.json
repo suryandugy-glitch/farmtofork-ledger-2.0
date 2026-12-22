@@ -1,0 +1,55 @@
+{
+  "sourceRepository": "https://github.com/suryandugy-glitch/farmtofork-ledger",
+  "sourceTreeSha": "4d2b8738e9c886692d72f1cee870fc41f8a13498",
+  "count": 8,
+  "files": [
+    {
+      "source": "FarmToForkLedger-Vercel.zip",
+      "destination": "archive/legacy-packages/FarmToForkLedger-Vercel.zip",
+      "bytes": 1835232,
+      "gitBlobSha": "3038524edd90017e344db4702efef164038cb6c6"
+    },
+    {
+      "source": "FarmToForkLedger-Vercel/public/static/css/main.ce15cfb7.css.map",
+      "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/css/main.ce15cfb7.css.map",
+      "bytes": 35433,
+      "gitBlobSha": "d0b28031bc5a183865178b25caa1e4de0ba341d3"
+    },
+    {
+      "source": "FarmToForkLedger-Vercel/public/static/js/361.5ed3b149.chunk.js.map",
+      "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/js/361.5ed3b149.chunk.js.map",
+      "bytes": 400571,
+      "gitBlobSha": "f09305f1c4d970e14ec9a58d187a4c7cc7b7ebda"
+    },
+    {
+      "source": "FarmToForkLedger-Vercel/public/static/js/main.94015799.js.map",
+      "destination": "archive/source-maps/FarmToForkLedger-Vercel/public/static/js/main.94015799.js.map",
+      "bytes": 455005,
+      "gitBlobSha": "9552028730083116a1823d125a0fbdf15024a1e5"
+    },
+    {
+      "source": "finalfff-vercel/public/static/css/main.47431c32.css.map",
+      "destination": "archive/source-maps/finalfff-vercel/public/static/css/main.47431c32.css.map",
+      "bytes": 154683,
+      "gitBlobSha": "414c1c5f67c7450de5965809c549d181fdc9aa2b"
+    },
+    {
+      "source": "finalfff-vercel/public/static/js/361.5ed3b149.chunk.js.map",
+      "destination": "archive/source-maps/finalfff-vercel/public/static/js/361.5ed3b149.chunk.js.map",
+      "bytes": 400571,
+      "gitBlobSha": "6100cb76a67faf556cc11a2c45b85c484e78bcbd"
+    },
+    {
+      "source": "finalfff-vercel/public/static/js/main.1169659d.js.map",
+      "destination": "archive/source-maps/finalfff-vercel/public/static/js/main.1169659d.js.map",
+      "bytes": 619188,
+      "gitBlobSha": "b7f34330a1dd549a56e6057434906604db8d64c1"
+    },
+    {
+      "source": "finalfff.zip",
+      "destination": "archive/legacy-packages/finalfff.zip",
+      "bytes": 15397408,
+      "gitBlobSha": "af7b4d942848c9d0ae8462bd7adb3ef1e6ec722c"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ const app = require('../api/index');
 const fs = require('node:fs');
 const path = require('node:path');
 const assetManifest = require('../public/migrated-assets-manifest.json');
+const archiveManifest = require('../archive/archive-manifest.json');
 const sampleProducts = require('../api/data/sampleProducts');
 
 let server;
@@ -21,6 +22,7 @@ after(async () => {
 
 test('every migrated media manifest entry exists and all demo product images are local', () => {
   assert.equal(assetManifest.files.length, assetManifest.count);
+  assert.equal(archiveManifest.files.length, archiveManifest.count);
   for (const entry of assetManifest.files) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', entry.destination)), entry.destination + ' should exist');
   }

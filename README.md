@@ -10,7 +10,7 @@ Batch records are self-reported and are not independently verified.
 2. Install dependencies: `pip install -r requirements.txt`.
 3. (Optional) Set `DATA_GOV_API_KEY` to your data.gov.in API key.
 4. Run `python app.py`.
-5. Open http://localhost:5001.
+5. Open http://localhost:5001.\n\nRun the regression tests with `python -m unittest discover -v`.
 
 ## Deploy to Vercel
 
@@ -27,9 +27,9 @@ The repository includes `vercel.json`.
 
 Git pushes to the connected production branch will trigger future deployments.
 
-## Important prototype limitations
+## Current safeguards\n\n- API payloads are size-limited and validated server-side. Batch identifiers are checked before lookup, event history uses a foreign key, and database connections are closed after each request.\n- The UI includes responsive layouts, keyboard focus styles, reduced-motion support, readable empty/error states, and a remembered light/dark preference.\n- GitHub Actions runs the Python regression tests on pushes to `main` and on pull requests.\n\n## Important prototype limitations
 
-- Vercel's `/tmp` filesystem is temporary. SQLite records are not durable and may disappear or differ across server instances. Use a managed database before real-world or multi-user use.
+- Vercel's `/tmp` filesystem is temporary. SQLite records are not durable and may disappear or differ across server instances. A green deployment or health check does not mean records are persistent. Connect a managed database (for example PostgreSQL) before real-world or multi-user use.
 - There is no authentication or role-based access control yet. Do not expose this prototype to unrestricted public writes or enter sensitive information.
 - AGMARKNET results are wholesale INR/quintal, not farm-gate prices. The live API requires a valid data.gov.in key; market data has not been independently verified.
 - Batch and supply-chain event details are self-reported.

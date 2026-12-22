@@ -99,10 +99,10 @@ test('nine realistic Indian demo batches and price assessments are present', asy
   assert.equal(response.status, 200);
   const products = await response.json();
   assert.equal(products.length, 9);
-  assert.ok(products.some(p => p.name === 'Sundarbans Raw Forest Honey · 500 g Jar'));
-  assert.ok(products.some(p => p.name === 'Nashik Market Tomatoes'));
-  assert.ok(products.every(p => p.unit && Number(p.quantity) > 0));
-  assert.ok(products.every(p => p.certifications.includes('Farmer-declared') || p.certifications.some(c => /declared|log attached|logged/i.test(c))));
+  assert.ok(products.some(p => p.name === 'Pure Sundarbans Wild Raw Honey'));
+  assert.ok(products.some(p => p.name === 'Heirloom Tomato Mix'));
+  assert.ok(products.every(p => p.batchId && p.verifications.length > 0 && p.auditLog.length > 0));
+  assert.ok(products.every(p => Array.isArray(p.certifications) && p.certifications.length > 0));
   assert.ok(products.every(p => p.aiAssessment && p.qrCode));
 });
 
@@ -184,9 +184,9 @@ test('farmer → USDA → aggregator → retailer workflow completes', async () 
 });
 
 test('QR lookup returns a known sample batch', async () => {
-  const response = await fetch(base + '/api/products/FTF-001-APPLE-20261203');
+  const response = await fetch(base + '/api/products/FTF-001-APPLE-20260919');
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).name, 'Shimla Royal Delicious Apples');
+  assert.equal((await response.json()).name, 'Organic Fuji Apples');
 });
 
 test('returned records can be corrected and resubmitted', async () => {

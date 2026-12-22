@@ -18,7 +18,7 @@
 - Product image upload endpoint (5 MB maximum; image data is returned as a data URL).
 - English/Spanish language toggle and light/dark theme preference.
 
-The original bundled product images and QR artwork remain linked to their original public GitHub asset files. Product and benchmark demo records are bundled in this repository under `api/data/`.
+The original product photos, logo, QR gallery, nine product-demo photographs and legacy QR files are copied into this repository under `public/assets/`, `public/demo-gallery/`, `public/qr-archive/` and `public/legacy-assets/`. A source-to-destination manifest is generated at `public/migrated-assets-manifest.json`. Product and benchmark demo records are bundled under `api/data/`.
 
 ## 2.0 UI/UX changes
 
@@ -100,9 +100,9 @@ Role-dependent demo requests use the `x-user-role` header (farmer, consumer, usd
 - **AI wording:** AgriPrice is a deterministic, rule-based pricing assessment against bundled historical reference data, not a trained ML model or live price prediction service.
 - **Background worker:** A recurring audit timer runs only in local development. Vercel serverless functions are ephemeral, so the dashboard uses an on-demand audit trigger there. Use a scheduled job/worker for continuous production audits.
 - **Blockchain-style identifiers:** Hash fields and audit concepts in the sample data are illustrative; this release does not write to a blockchain.
-- **Image assets:** Original 1.0 demo images and QR image files are referenced from the original public GitHub repository to avoid duplicating large binaries. Keep the source repository public or move these assets into a dedicated CDN/storage bucket.
+- **Image assets:** The asset-sync script downloads the original tracked image assets and QR artwork into 2.0. The orange product image was missing from the original tracked asset directories, so the sync script supplies a clearly documented replacement image. The generated manifest records source paths and file hashes.
 
-## Project structure
+## Original 1.0 documentation\n\nThe complete original README and Vercel deployment instructions are preserved in [`docs/ORIGINAL-1.0-README.md`](docs/ORIGINAL-1.0-README.md) and [`docs/ORIGINAL-VERCEL-PACKAGE-README.md`](docs/ORIGINAL-VERCEL-PACKAGE-README.md).\n\n## Project structure
 
 ```text
 api/
@@ -117,7 +117,7 @@ api/
 public/
   index.html
   static/css/                 # original React CSS + 2.0 theme layer
-  static/js/                  # original compiled React application
+  static/js/                  # original compiled React application\n  assets/                     # migrated original product photos, logo and QR gallery\n  demo-gallery/               # original product demo photos\n  qr-archive/                 # original QR image archive\n  legacy-assets/              # original earlier deployment media\nscripts/\n  sync-original-assets.mjs    # reproducible original asset migration
 test/
   app.test.js
 ```
